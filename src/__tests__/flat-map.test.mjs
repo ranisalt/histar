@@ -5,6 +5,11 @@ import { flatMap } from "../flat-map.mjs";
 
 const array = [1, 2, 3, 4];
 
+/**
+ * @template T
+ * @param {T} n
+ * @returns {[T, T]}
+ */
 const duplicate = (n) => [n, n];
 
 describe("flatMap", () => {

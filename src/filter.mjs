@@ -1,18 +1,18 @@
 /**
  * @template T The type of the elements in the iterable.
- * @overload
- * @param {Iterable<T>} iterable
- * @param {import("./types.mjs").UnaryPredicate<T, boolean>} predicate
- * @returns {Generator<T, void, unknown>} Returns the new filtered iterable.
- */
-
-/**
- * @template T The type of the elements in the iterable.
  * @template {T} S The type of the elements in the returned iterable.
  * @overload
  * @param {Iterable<T>} iterable The iterable to iterate over.
  * @param {import("./types.mjs").NarrowingPredicate<T, S>} predicate The function invoked per iteration.
  * @returns {Generator<S, void, unknown>} Returns the new filtered iterable.
+ */
+
+/**
+ * @template T The type of the elements in the iterable.
+ * @overload
+ * @param {Iterable<T>} iterable
+ * @param {import("./types.mjs").UnaryPredicate<T, boolean>} predicate
+ * @returns {Generator<T, void, unknown>} Returns the new filtered iterable.
  */
 
 /**
