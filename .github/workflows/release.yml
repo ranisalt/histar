@@ -6,28 +6,27 @@ on:
 
 jobs:
   publish:
-    name: Publish package
+    name: Stage package
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # Required for npm trusted publishing
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v2
+        uses: pnpm/action-setup@v6
 
       - name: Setup latest Node
         uses: actions/setup-node@v4
         with:
-          cache: pnpm
           node-version: "*"
 
       - name: Install dependencies
         run: pnpm install
 
-      - name: Publish to NPM
-        run: |
-          pnpm config set '//registry.npmjs.org/:_authToken' $NPM_AUTH_TOKEN
-          pnpm publish --no-git-checks
-        env:
-          NPM_AUTH_TOKEN: ${{ secrets.NPM_AUTH_TOKEN }}
+      # A maintainer must approve the staged version before it goes live
+      - name: Stage on npm
+        run: pnpm stage publish --no-git-checks
