@@ -29,4 +29,4 @@ jobs:
 
       # A maintainer must approve the staged version before it goes live
       - name: Stage on npm
-        run: pnpm stage publish --no-git-checks
+        run: pnpm stage publish
