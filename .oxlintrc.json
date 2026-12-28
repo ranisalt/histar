@@ -1,13 +1,25 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["eslint", "typescript", "oxc", "jsdoc"],
+  "options": {
+    "typeAware": true
+  },
   "categories": {
     "correctness": "error",
     "perf": "error",
     "suspicious": "error"
   },
   "rules": {
-    "no-underscore-dangle": "off"
+    "no-underscore-dangle": "off",
+    "typescript/no-floating-promises": [
+      "error",
+      {
+        "allowForKnownSafeCalls": [
+          { "from": "package", "name": ["describe", "it", "todo"], "package": "node:test" }
+        ]
+      }
+    ],
+    "typescript/no-unsafe-type-assertion": "off"
   },
   "env": {
     "builtin": true
