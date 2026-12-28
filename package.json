@@ -22,10 +22,10 @@
   "scripts": {
     "format": "oxfmt",
     "lint": "oxlint",
-    "prepack": "rm -rf dist && tsc",
+    "prepack": "rm -rf dist && tsrs",
     "prepare": "husky",
     "test": "node --test",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsrs --noEmit"
   },
   "devDependencies": {
     "@tsconfig/recommended": "^1.0.14",
@@ -34,7 +34,7 @@
     "husky": "9.1.7",
     "oxfmt": "^0.84.0",
     "oxlint": "^1.99.0",
-    "typescript": "7.1.2"
+    "tsrs": "7.1.0"
   },
   "engines": {
     "node": ">=22.0.0"

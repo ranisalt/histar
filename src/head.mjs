@@ -16,8 +16,8 @@ import { generate } from "./generate.mjs";
  * // => undefined
  */
 export function head(iterable) {
-  const { value = undefined } = generate(iterable).next();
-  return value;
+  const result = generate(iterable).next();
+  return result.done ? undefined : result.value;
 }
 
 export const first = head;
