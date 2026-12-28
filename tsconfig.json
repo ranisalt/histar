@@ -3,8 +3,11 @@
   "compilerOptions": {
     "allowJs": true,
     "checkJs": true,
+    "declaration": true,
+    "declarationMap": true,
+    "emitDeclarationOnly": true,
     "module": "nodenext",
-    "noEmit": true,
+    "outDir": "dist",
     "rootDir": "src",
     "types": ["node"]
   },
