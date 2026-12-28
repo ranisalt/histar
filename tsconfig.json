@@ -1,13 +1,12 @@
 {
-    "compilerOptions": {
-      "target": "es2019",
-      "module": "commonjs",
-      "moduleResolution": "node",
-      "allowJs": true,
-      "checkJs": true,
-      "declaration": true,
-      "declarationMap": true,
-      "strict": true
-    },
-    "files": ["src/index.mjs"]
-  }
+  "extends": ["@tsconfig/recommended/tsconfig.json", "@tsconfig/strictest/tsconfig.json"],
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "module": "nodenext",
+    "noEmit": true,
+    "rootDir": "src",
+    "types": ["node"]
+  },
+  "include": ["src/**/*.mjs"]
+}

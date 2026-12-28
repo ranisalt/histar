@@ -11,11 +11,11 @@ Iterators are a powerful and flexible way to iterate over collections of data in
 Features
 --------
 
-- *Works with iterators, not arrays*: Histar functions are designed to work with any iterable data structure, including arrays, sets, maps, and more. This allows for more flexibility and reduces the need for array manipulation.
+- _Works with iterators, not arrays_: Histar functions are designed to work with any iterable data structure, including arrays, sets, maps, and more. This allows for more flexibility and reduces the need for array manipulation.
 
-- *Efficient and performant*: By working with iterators, Histar can avoid creating intermediate arrays, which can lead to improved performance and reduced memory usage.
+- _Efficient and performant_: By working with iterators, Histar can avoid creating intermediate arrays, which can lead to improved performance and reduced memory usage.
 
-- *Simple and easy to use*: Histar provides a consistent and intuitive API that is easy to learn and use. It includes functions for filtering, mapping, reducing, and more.
+- _Simple and easy to use_: Histar provides a consistent and intuitive API that is easy to learn and use. It includes functions for filtering, mapping, reducing, and more.
 
 Installation
 ------------
@@ -44,7 +44,7 @@ Usage
 Here are a few examples of how to use Histar:
 
 ```js
-import { filter, map, reduce } from 'histar';
+import { filter, map, reduce } from "histar";
 
 const numbers = range(1, 6);
 
@@ -63,6 +63,8 @@ const sum = reduce(numbers, (acc, num) => acc + num, 0);
 
 Typescript
 ----------
+
+Histar is written in pure JavaScript: the published code is the source itself, with no build step. Its types are written as JSDoc comments, and the declaration files are generated from them, with source maps that lead back to the original JavaScript.
 
 Histar includes TypeScript types, providing reliable and robust type safety in your code. The types are included out of the box, with definitions for all functions and options. Using Histar with TypeScript can make your code more reliable, easier to maintain, and less prone to errors.
 

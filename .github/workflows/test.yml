@@ -3,10 +3,39 @@ name: Test
 on: [push, pull_request]
 
 jobs:
+  check:
+    name: Lint, format and types
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          cache: pnpm
+          node-version: 24
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Check formatting
+        run: pnpm format --check
+
+      - name: Check types
+        run: pnpm typecheck
+
   test:
     strategy:
       matrix:
-        node-version: [18, 20]
+        node-version: [22, 24]
 
     name: Test for node-${{ matrix.node-version }}
     runs-on: ubuntu-latest
