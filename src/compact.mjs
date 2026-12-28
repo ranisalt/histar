@@ -1,4 +1,4 @@
-import {filter} from './filter.mjs'
+import { filter } from "./filter.mjs";
 
 /**
  * Creates an iterable with all falsy values removed. The values `false`,
@@ -13,5 +13,5 @@ import {filter} from './filter.mjs'
  * // => [1, 2, 3]
  */
 export function compact(iterable) {
-  return filter(iterable, Boolean)
+  return filter(iterable, Boolean);
 }

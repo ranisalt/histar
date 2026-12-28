@@ -1,4 +1,4 @@
-import {map} from './map.mjs'
+import { map } from "./map.mjs";
 
 /**
  * Creates an iterable that computes the function using arguments obtained from
@@ -15,7 +15,7 @@ import {map} from './map.mjs'
  * @example
  */
 export function starMap(iterable, predicate) {
-  return map(iterable, (args) => predicate(...args))
+  return map(iterable, (args) => predicate(...args));
 }
 
 /**

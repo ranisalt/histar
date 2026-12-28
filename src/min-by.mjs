@@ -1,5 +1,5 @@
-import {generate} from './generate.mjs'
-import {reduce} from './reduce.mjs'
+import { generate } from "./generate.mjs";
+import { reduce } from "./reduce.mjs";
 
 /**
  * This method is like `min` except that it accepts `predicate` which is
@@ -19,17 +19,16 @@ import {reduce} from './reduce.mjs'
  * // => { 'n': 1 }
  */
 export function minBy(iterable, predicate) {
-  const iterator = generate(iterable)
+  const iterator = generate(iterable);
 
-  const first = iterator.next()
+  const first = iterator.next();
   if (first.done) {
-    return undefined
+    return undefined;
   }
 
   return reduce(
     iterator,
-    (accumulator, value) =>
-      predicate(accumulator) > predicate(value) ? value : accumulator,
+    (accumulator, value) => (predicate(accumulator) > predicate(value) ? value : accumulator),
     first.value,
-  )
+  );
 }

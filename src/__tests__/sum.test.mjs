@@ -1,19 +1,20 @@
-import assert from 'node:assert/strict'
-import {describe, it} from 'node:test'
-import {sum} from '../sum.mjs'
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
 
-const array = [1, 2, 3, 4]
+import { sum } from "../sum.mjs";
 
-describe('sum', () => {
-  it('should find the sum of values in a collection', () => {
-    assert.equal(sum(array, 0), 10)
-  })
+const array = [1, 2, 3, 4];
 
-  it('should return start for empty arrays', () => {
-    assert.equal(sum([], 1), 1)
-  })
+describe("sum", () => {
+  it("should find the sum of values in a collection", () => {
+    assert.equal(sum(array, 0), 10);
+  });
 
-  it('should include start in the sum', () => {
-    assert.equal(sum(array, 10), 20)
-  })
-})
+  it("should return start for empty arrays", () => {
+    assert.equal(sum([], 1), 1);
+  });
+
+  it("should include start in the sum", () => {
+    assert.equal(sum(array, 10), 20);
+  });
+});

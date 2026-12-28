@@ -10,10 +10,10 @@
  * // => 3
  */
 export function last(iterable) {
-  let previousValue
+  let previousValue;
   for (const value of iterable) {
-    previousValue = value
+    previousValue = value;
   }
 
-  return previousValue
+  return previousValue;
 }

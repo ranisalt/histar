@@ -1,16 +1,17 @@
-import assert from 'node:assert/strict'
-import {describe, it} from 'node:test'
-import {flatMap} from '../flat-map.mjs'
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
 
-const array = [1, 2, 3, 4]
+import { flatMap } from "../flat-map.mjs";
 
-const duplicate = (n) => [n, n]
+const array = [1, 2, 3, 4];
 
-describe('flatMap', () => {
-  it('should map values in `array` to a new flattened array', () => {
+const duplicate = (n) => [n, n];
+
+describe("flatMap", () => {
+  it("should map values in `array` to a new flattened array", () => {
     assert.deepEqual(
       [...flatMap(array, duplicate)],
       array.flatMap((value) => duplicate(value)),
-    )
-  })
-})
+    );
+  });
+});

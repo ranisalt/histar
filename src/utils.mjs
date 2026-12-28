@@ -6,12 +6,8 @@
  * @returns {asserts object is Iterable<T>} `true` if `object` is iterable, else `false`.
  */
 export function assertIterable(object) {
-  if (
-    object === undefined ||
-    object === null ||
-    typeof object[Symbol.iterator] !== 'function'
-  ) {
-    throw new TypeError(`${object} is not iterable`)
+  if (object === undefined || object === null || typeof object[Symbol.iterator] !== "function") {
+    throw new TypeError(`${object} is not iterable`);
   }
 }
 
@@ -24,5 +20,5 @@ export function assertIterable(object) {
  * @returns {number} The modulo.
  */
 export function modulo(n, d) {
-  return Number.isFinite(d) ? ((n % d) + d) % d : n
+  return Number.isFinite(d) ? ((n % d) + d) % d : n;
 }

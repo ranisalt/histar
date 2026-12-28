@@ -16,11 +16,11 @@
 export function some(iterable, predicate) {
   for (const element of iterable) {
     if (predicate(element)) {
-      return true
+      return true;
     }
   }
 
-  return false
+  return false;
 }
 
-export const any = some
+export const any = some;

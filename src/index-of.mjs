@@ -1,4 +1,4 @@
-import {findIndex} from './find-index.mjs'
+import { findIndex } from "./find-index.mjs";
 
 /**
  * Gets the index at which the first occurrence of `value` is found in
@@ -14,5 +14,5 @@ import {findIndex} from './find-index.mjs'
  * // => 1
  */
 export function indexOf(iterable, value) {
-  return findIndex(iterable, (element) => element === value)
+  return findIndex(iterable, (element) => element === value);
 }

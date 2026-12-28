@@ -15,13 +15,13 @@
  * // => ['a', 'd']
  */
 export function* stride(iterable, size) {
-  let i = 0
+  let i = 0;
 
   for (const element of iterable) {
     if (i % size === 0) {
-      yield element
+      yield element;
     }
 
-    ++i
+    ++i;
   }
 }

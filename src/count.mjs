@@ -1,4 +1,4 @@
-import {countBy} from './count-by.mjs'
+import { countBy } from "./count-by.mjs";
 
 /**
  * Creates an iterator that groups consecutive elements of the given iterable.
@@ -13,5 +13,5 @@ import {countBy} from './count-by.mjs'
  * // => {1: 2, 2: 1, 3: 3, 4: 2, 5: 1}
  */
 export function count(iterable) {
-  return countBy(iterable, (x) => x)
+  return countBy(iterable, (x) => x);
 }

@@ -21,11 +21,11 @@
 export function every(iterable, predicate) {
   for (const element of iterable) {
     if (!predicate(element)) {
-      return false
+      return false;
     }
   }
 
-  return true
+  return true;
 }
 
-export const all = every
+export const all = every;

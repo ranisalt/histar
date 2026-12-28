@@ -1,11 +1,11 @@
-import {modulo} from './utils.mjs'
+import { modulo } from "./utils.mjs";
 
 /**
  * @typedef {object} RangeProps
- * @property {number} start
- * @property {number} end
- * @property {number} step
- * @property {Reverse} reverse
+ * @property {number} start The first number of the range.
+ * @property {number} end The exclusive end of the range.
+ * @property {number} step The difference between consecutive numbers.
+ * @property {Reverse} reverse Creates a range with the same numbers in reverse order.
  */
 
 /**
@@ -57,11 +57,11 @@ import {modulo} from './utils.mjs'
  * // => []
  */
 export function range(start, end, step) {
-  const start_ = end === undefined ? 0 : start
-  const end_ = end ?? start
-  const step_ = step ?? Math.sign(end_ - start_)
+  const start_ = end === undefined ? 0 : start;
+  const end_ = end ?? start;
+  const step_ = step ?? Math.sign(end_ - start_);
 
-  let currentValue = start_
+  let currentValue = start_;
 
   return new Proxy(
     {
@@ -73,40 +73,39 @@ export function range(start, end, step) {
       length: Math.ceil((end_ - start_) / step_),
 
       reverse() {
-        const end = start_ + step_ * (this.length - 1)
-        return range(end, start_ - step_, -step_)
+        const rend = start_ + step_ * (this.length - 1);
+        return range(rend, start_ - step_, -step_);
       },
 
       // Iterable
       [Symbol.iterator]() {
-        return this
+        return this;
       },
 
       // Iterator
       next() {
-        const value = currentValue
-        const done = step_ < 0 ? value <= end_ : value >= end_
-        currentValue += step_
-        return done ? {value: undefined, done} : {value, done}
+        const value = currentValue;
+        const done = step_ < 0 ? value <= end_ : value >= end_;
+        currentValue += step_;
+        return done ? { value: undefined, done } : { value, done };
       },
     },
 
     {
       get(target, name) {
-        if (typeof name === 'string') {
-          const asNumber = Number(name)
-          if (
-            Number.isSafeInteger(asNumber) &&
-            (asNumber >= 0 || Number.isFinite(target.length))
-          ) {
-            return modulo(asNumber, target.length) * target.step + target.start
+        if (typeof name === "string") {
+          const asNumber = Number(name);
+          if (Number.isSafeInteger(asNumber) && (asNumber >= 0 || Number.isFinite(target.length))) {
+            return modulo(asNumber, target.length) * target.step + target.start;
           }
         }
 
         if (name in target) {
-          return target[/** @type {keyof typeof target} */ (name)]
+          return target[/** @type {keyof typeof target} */ (name)];
         }
+
+        return undefined;
       },
     },
-  )
+  );
 }

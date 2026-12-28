@@ -1,5 +1,5 @@
-import {map} from './map.mjs'
-import {range} from './range.mjs'
+import { map } from "./map.mjs";
+import { range } from "./range.mjs";
 
 /**
  * Invokes the predicate `n` times, returning an iterable of the results of each
@@ -18,5 +18,5 @@ import {range} from './range.mjs'
  * // => [0, 0, 0, 0]
  */
 export function times(n, predicate) {
-  return map(range(n), (index) => predicate(index))
+  return map(range(n), (index) => predicate(index));
 }

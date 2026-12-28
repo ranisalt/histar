@@ -1,4 +1,4 @@
-import {flatMapDepth} from './flat-map-depth.mjs'
+import { flatMapDepth } from "./flat-map-depth.mjs";
 
 /**
  * Creates a flattened iterable of values by running each element in `iterable`
@@ -19,5 +19,5 @@ import {flatMapDepth} from './flat-map-depth.mjs'
  * // => [1, 1, 2, 2]
  */
 export function flatMap(iterable, predicate) {
-  return flatMapDepth(iterable, predicate, 1)
+  return flatMapDepth(iterable, predicate, 1);
 }

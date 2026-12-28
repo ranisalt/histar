@@ -1,4 +1,4 @@
-import {minBy} from './min-by.mjs'
+import { minBy } from "./min-by.mjs";
 
 /**
  * Computes the minimum value of `iterable`.
@@ -12,5 +12,5 @@ import {minBy} from './min-by.mjs'
  * // => 2
  */
 export function min(iterable) {
-  return minBy(iterable, (x) => x)
+  return minBy(iterable, (x) => x);
 }

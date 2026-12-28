@@ -1,4 +1,4 @@
-import {reduce} from './reduce.mjs'
+import { reduce } from "./reduce.mjs";
 
 /**
  * Creates an iterator that groups consecutive elements of the given iterable.
@@ -19,10 +19,10 @@ export function countBy(iterable, predicate) {
   return reduce(
     iterable,
     (accumulator, element) => {
-      const key = predicate(element)
-      accumulator[key] = (accumulator[key] ?? 0) + 1
-      return accumulator
+      const key = predicate(element);
+      accumulator[key] = (accumulator[key] ?? 0) + 1;
+      return accumulator;
     },
     /** @type {Record<U, number>} */ ({}),
-  )
+  );
 }

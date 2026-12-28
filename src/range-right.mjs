@@ -1,4 +1,4 @@
-import {range} from './range.mjs'
+import { range } from "./range.mjs";
 
 /**
  * This method is like `range` except that it populates values in descending
@@ -35,5 +35,5 @@ import {range} from './range.mjs'
  * // => []
  */
 export function rangeRight(start, end, step) {
-  return range(start, end, step).reverse()
+  return range(start, end, step).reverse();
 }

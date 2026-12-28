@@ -1,4 +1,4 @@
-import {takeWhile} from './take-while.mjs'
+import { takeWhile } from "./take-while.mjs";
 
 /**
  * Creates a slice of `iterable` with `n` elements taken from the beginning.
@@ -22,5 +22,5 @@ import {takeWhile} from './take-while.mjs'
  * // => []
  */
 export function take(iterable, n) {
-  return takeWhile(iterable, () => n-- > 0)
+  return takeWhile(iterable, () => n-- > 0);
 }

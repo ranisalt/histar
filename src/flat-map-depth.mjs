@@ -1,5 +1,5 @@
-import {flattenDepth} from './flatten-depth.mjs'
-import {map} from './map.mjs'
+import { flattenDepth } from "./flatten-depth.mjs";
+import { map } from "./map.mjs";
 
 /**
  * This method is like `flatMap` except that it recursively flattens the mapped
@@ -20,5 +20,5 @@ import {map} from './map.mjs'
  * // => [[1, 1], [2, 2]]
  */
 export function flatMapDepth(iterable, predicate, depth) {
-  return flattenDepth(map(iterable, predicate), depth)
+  return flattenDepth(map(iterable, predicate), depth);
 }

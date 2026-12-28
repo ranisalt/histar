@@ -1,4 +1,4 @@
-import {generate} from './generate.mjs'
+import { generate } from "./generate.mjs";
 
 /**
  * Reduces `iterable` to a value which is the accumulated result of running
@@ -24,17 +24,17 @@ import {generate} from './generate.mjs'
  * // => { '1': ['a', 'c'], '2': ['b'] } (iteration order is not guaranteed)
  */
 export function reduce(iterable, predicate, initialValue) {
-  const iterator = generate(iterable)
+  const iterator = generate(iterable);
 
-  let result = iterator.next()
+  let result = iterator.next();
   if (result.done) {
-    return initialValue
+    return initialValue;
   }
 
   while (!result.done) {
-    initialValue = predicate(initialValue, result.value)
-    result = iterator.next()
+    initialValue = predicate(initialValue, result.value);
+    result = iterator.next();
   }
 
-  return initialValue
+  return initialValue;
 }

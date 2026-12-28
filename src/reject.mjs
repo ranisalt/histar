@@ -1,4 +1,4 @@
-import {filter} from './filter.mjs'
+import { filter } from "./filter.mjs";
 
 /**
  * The opposite of {@link filter | `filter`}, this method returns the elements
@@ -19,5 +19,5 @@ import {filter} from './filter.mjs'
  * // => [{ 'user': 'fred', 'active': false }]
  */
 export function reject(iterable, predicate) {
-  return filter(iterable, (element) => !predicate(element))
+  return filter(iterable, (element) => !predicate(element));
 }

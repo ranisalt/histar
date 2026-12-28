@@ -1,5 +1,5 @@
-import {range} from './range.mjs'
-import {zip} from './zip.mjs'
+import { range } from "./range.mjs";
+import { zip } from "./zip.mjs";
 
 /**
  * Enumerate an iterable, starting from a given number.
@@ -19,5 +19,5 @@ import {zip} from './zip.mjs'
  * // => [[1, 'a'], [2, 'b'], [3, 'c']]
  */
 export function enumerate(iterable, start = 0) {
-  return zip(range(start, Number.MAX_SAFE_INTEGER), iterable)
+  return zip(range(start, Number.MAX_SAFE_INTEGER), iterable);
 }

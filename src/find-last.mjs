@@ -14,12 +14,12 @@
  * // => 3
  */
 export function findLast(iterable, predicate) {
-  let lastResult
+  let lastResult;
   for (const it of iterable) {
     if (predicate(it)) {
-      lastResult = it
+      lastResult = it;
     }
   }
 
-  return lastResult
+  return lastResult;
 }

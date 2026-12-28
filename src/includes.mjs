@@ -1,4 +1,4 @@
-import {indexOf} from './index-of.mjs'
+import { indexOf } from "./index-of.mjs";
 
 /**
  * Checks if `value` is in `iterable` using `===` for equality comparisons.
@@ -16,5 +16,5 @@ import {indexOf} from './index-of.mjs'
  * // => false
  */
 export function includes(iterable, value) {
-  return indexOf(iterable, value) !== -1
+  return indexOf(iterable, value) !== -1;
 }

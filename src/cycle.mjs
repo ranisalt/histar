@@ -13,16 +13,16 @@
  */
 export function* cycle(iterable) {
   /** @type {T[]} */
-  const saved = []
+  const saved = [];
 
   for (const it of iterable) {
-    saved.push(it)
-    yield it
+    saved.push(it);
+    yield it;
   }
 
   while (saved.length > 0) {
     for (const it of saved) {
-      yield it
+      yield it;
     }
   }
 }
