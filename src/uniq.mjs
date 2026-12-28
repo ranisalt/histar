@@ -1,4 +1,4 @@
-import {uniqBy} from './uniq-by.mjs'
+import { uniqBy } from "./uniq-by.mjs";
 
 /**
  * Creates a duplicate-free version of an iterable, in which only the first
@@ -17,5 +17,5 @@ import {uniqBy} from './uniq-by.mjs'
  * // => ['a', 'd']
  */
 export function uniq(iterable) {
-  return uniqBy(iterable, (element) => element)
+  return uniqBy(iterable, (element) => element);
 }

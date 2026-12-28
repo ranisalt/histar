@@ -1,6 +1,6 @@
-import {filter} from './filter.mjs'
-import {map} from './map.mjs'
-import {zip} from './zip.mjs'
+import { filter } from "./filter.mjs";
+import { map } from "./map.mjs";
+import { zip } from "./zip.mjs";
 
 /**
  * Creates an iterator that filters elements from `iterable` returning only
@@ -20,5 +20,5 @@ export function compress(iterable, selectors) {
   return map(
     filter(zip(iterable, selectors), ([, selector]) => selector),
     ([element]) => element,
-  )
+  );
 }

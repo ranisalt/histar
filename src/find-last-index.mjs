@@ -19,15 +19,15 @@
  * // => 2
  */
 export function findLastIndex(iterable, predicate) {
-  let i = 0
-  let lastIndex = -1
+  let i = 0;
+  let lastIndex = -1;
   for (const it of iterable) {
     if (predicate(it)) {
-      lastIndex = i
+      lastIndex = i;
     }
 
-    ++i
+    ++i;
   }
 
-  return lastIndex
+  return lastIndex;
 }

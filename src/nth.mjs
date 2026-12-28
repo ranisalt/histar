@@ -1,5 +1,5 @@
-import {drop} from './drop.mjs'
-import {head} from './head.mjs'
+import { drop } from "./drop.mjs";
+import { head } from "./head.mjs";
 
 /**
  * Gets the element at index `n` of `iterable`.
@@ -19,5 +19,5 @@ import {head} from './head.mjs'
  * // => 'c'
  */
 export function nth(iterable, n) {
-  return head(drop(iterable, n))
+  return head(drop(iterable, n));
 }

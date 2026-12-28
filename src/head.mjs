@@ -1,4 +1,4 @@
-import {generate} from './generate.mjs'
+import { generate } from "./generate.mjs";
 
 /**
  * Gets the first element of `iterable`.
@@ -16,8 +16,8 @@ import {generate} from './generate.mjs'
  * // => undefined
  */
 export function head(iterable) {
-  const {value = undefined} = generate(iterable).next()
-  return value
+  const { value = undefined } = generate(iterable).next();
+  return value;
 }
 
-export const first = head
+export const first = head;

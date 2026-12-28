@@ -1,4 +1,4 @@
-import {reduce} from './reduce.mjs'
+import { reduce } from "./reduce.mjs";
 
 /**
  * @overload
@@ -26,5 +26,5 @@ import {reduce} from './reduce.mjs'
  * // => 20
  */
 export function sum(iterable, start) {
-  return reduce(iterable, (accumulator, value) => accumulator + value, start)
+  return reduce(iterable, (accumulator, value) => accumulator + value, start);
 }

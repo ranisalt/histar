@@ -1,4 +1,4 @@
-import {assertIterable} from './utils.mjs'
+import { assertIterable } from "./utils.mjs";
 
 /**
  * Recursively flatten `iterable` up to `depth` times.
@@ -22,15 +22,15 @@ import {assertIterable} from './utils.mjs'
 export function* flattenDepth(iterable, depth) {
   for (const it of iterable) {
     try {
-      assertIterable(it)
+      assertIterable(it);
 
       if (depth > 0) {
-        yield* flattenDepth(it, depth - 1)
+        yield* flattenDepth(it, depth - 1);
       } else {
-        yield it
+        yield it;
       }
     } catch {
-      yield it
+      yield it;
     }
   }
 }

@@ -1,4 +1,4 @@
-import {findLastIndex} from './find-last-index.mjs'
+import { findLastIndex } from "./find-last-index.mjs";
 
 /**
  * This method is like `indexOf` except that it iterates over elements of
@@ -14,5 +14,5 @@ import {findLastIndex} from './find-last-index.mjs'
  * // => 3
  */
 export function lastIndexOf(iterable, value) {
-  return findLastIndex(iterable, (element) => element === value)
+  return findLastIndex(iterable, (element) => element === value);
 }

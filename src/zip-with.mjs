@@ -1,4 +1,4 @@
-import {generate} from './generate.mjs'
+import { generate } from "./generate.mjs";
 
 /**
  * This method is like `zip` except that it accepts `predicate` to specify how
@@ -19,16 +19,16 @@ import {generate} from './generate.mjs'
  * // => [11, 22]
  */
 export function* zipWith(iterable1, iterable2, predicate) {
-  const iterator1 = generate(iterable1)
-  const iterator2 = generate(iterable2)
+  const iterator1 = generate(iterable1);
+  const iterator2 = generate(iterable2);
 
-  let result1 = iterator1.next()
-  let result2 = iterator2.next()
+  let result1 = iterator1.next();
+  let result2 = iterator2.next();
 
   while (!result1.done && !result2.done) {
-    yield predicate(result1.value, result2.value)
-    result1 = iterator1.next()
-    result2 = iterator2.next()
+    yield predicate(result1.value, result2.value);
+    result1 = iterator1.next();
+    result2 = iterator2.next();
   }
 }
 

@@ -1,4 +1,4 @@
-import {times} from './times.mjs'
+import { times } from "./times.mjs";
 
 /**
  * Creates an iterable of `n` elements, where each element is `element`.
@@ -13,5 +13,5 @@ import {times} from './times.mjs'
  * // => ['a', 'a', 'a']
  */
 export function repeat(element, n = Number.MAX_SAFE_INTEGER) {
-  return times(n, () => element)
+  return times(n, () => element);
 }

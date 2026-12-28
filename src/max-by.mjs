@@ -1,5 +1,5 @@
-import {generate} from './generate.mjs'
-import {reduce} from './reduce.mjs'
+import { generate } from "./generate.mjs";
+import { reduce } from "./reduce.mjs";
 
 /**
  * This method is like `max` except that it accepts `predicate` which is invoked
@@ -19,17 +19,16 @@ import {reduce} from './reduce.mjs'
  * // => { 'n': 2 }
  */
 export function maxBy(iterable, predicate) {
-  const iterator = generate(iterable)
+  const iterator = generate(iterable);
 
-  const first = iterator.next()
+  const first = iterator.next();
   if (first.done) {
-    return undefined
+    return undefined;
   }
 
   return reduce(
     iterable,
-    (accumulator, value) =>
-      predicate(accumulator) < predicate(value) ? value : accumulator,
+    (accumulator, value) => (predicate(accumulator) < predicate(value) ? value : accumulator),
     first.value,
-  )
+  );
 }

@@ -1,22 +1,23 @@
-import assert from 'node:assert/strict'
-import {describe, it} from 'node:test'
-import {flattenDeep} from '../flatten-deep.mjs'
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
 
-describe('flattenDeep', () => {
-  it('should treat sparse arrays as dense', () => {
-    const array = [[1, 2, 3], Array.from({length: 3})]
-    const expected = [1, 2, 3]
+import { flattenDeep } from "../flatten-deep.mjs";
 
-    expected.push(undefined, undefined, undefined)
+describe("flattenDeep", () => {
+  it("should treat sparse arrays as dense", () => {
+    const array = [[1, 2, 3], Array.from({ length: 3 })];
+    const expected = [1, 2, 3];
 
-    assert.deepEqual([...flattenDeep(array)], expected)
-  })
+    expected.push(undefined, undefined, undefined);
 
-  it('should work with empty arrays', () => {
-    assert.deepEqual([...flattenDeep([[], [[]], [[], [[[]]]]])], [])
-  })
+    assert.deepEqual([...flattenDeep(array)], expected);
+  });
 
-  it('should support flattening of nested arrays', () => {
-    assert.deepEqual([...flattenDeep([1, [2, [3, [4]], 5]])], [1, 2, 3, 4, 5])
-  })
-})
+  it("should work with empty arrays", () => {
+    assert.deepEqual([...flattenDeep([[], [[]], [[], [[[]]]]])], []);
+  });
+
+  it("should support flattening of nested arrays", () => {
+    assert.deepEqual([...flattenDeep([1, [2, [3, [4]], 5]])], [1, 2, 3, 4, 5]);
+  });
+});

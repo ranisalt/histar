@@ -1,4 +1,4 @@
-import {flatMapDepth} from './flat-map-depth.mjs'
+import { flatMapDepth } from "./flat-map-depth.mjs";
 
 /**
  * This method is like `flatMap` except that it recursively flattens the mapped
@@ -18,5 +18,5 @@ import {flatMapDepth} from './flat-map-depth.mjs'
  * // => [1, 1, 2, 2]
  */
 export function flatMapDeep(iterable, predicate) {
-  return flatMapDepth(iterable, predicate, Number.MAX_SAFE_INTEGER)
+  return flatMapDepth(iterable, predicate, Number.MAX_SAFE_INTEGER);
 }

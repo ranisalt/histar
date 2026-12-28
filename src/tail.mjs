@@ -1,4 +1,4 @@
-import {drop} from './drop.mjs'
+import { drop } from "./drop.mjs";
 
 /**
  * Gets all but the first element of `iterable`.
@@ -12,5 +12,5 @@ import {drop} from './drop.mjs'
  * // => [2, 3]
  */
 export function tail(iterable) {
-  return drop(iterable, 1)
+  return drop(iterable, 1);
 }

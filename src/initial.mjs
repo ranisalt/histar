@@ -1,4 +1,4 @@
-import {generate} from './generate.mjs'
+import { generate } from "./generate.mjs";
 
 /**
  * Gets all but the last element of `iterable`.
@@ -12,17 +12,17 @@ import {generate} from './generate.mjs'
  * // => [1, 2]
  */
 export function* initial(iterable) {
-  const iterator = generate(iterable)
+  const iterator = generate(iterable);
 
-  let previousResult = iterator.next()
+  let previousResult = iterator.next();
   if (previousResult.done) {
-    return
+    return;
   }
 
-  let result = iterator.next()
+  let result = iterator.next();
   while (!result.done) {
-    yield previousResult.value
-    previousResult = result
-    result = iterator.next()
+    yield previousResult.value;
+    previousResult = result;
+    result = iterator.next();
   }
 }

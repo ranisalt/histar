@@ -1,4 +1,4 @@
-import {zipWith} from './zip-with.mjs'
+import { zipWith } from "./zip-with.mjs";
 
 /**
  * Creates an array of grouped elements, the first of which contains the first
@@ -17,9 +17,5 @@ import {zipWith} from './zip-with.mjs'
  * // => [['a', 1], ['b', 2]]
  */
 export function zip(iterable1, iterable2) {
-  return zipWith(
-    iterable1,
-    iterable2,
-    /** @returns {[T, U]} */ (a, b) => [a, b],
-  )
+  return zipWith(iterable1, iterable2, /** @returns {[T, U]} */ (a, b) => [a, b]);
 }

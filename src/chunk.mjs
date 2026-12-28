@@ -1,4 +1,4 @@
-import {chunkBy} from './chunk-by.mjs'
+import { chunkBy } from "./chunk-by.mjs";
 
 /**
  * Creates an iterable of elements split into groups the length of `size`. If
@@ -18,6 +18,6 @@ import {chunkBy} from './chunk-by.mjs'
  * // => [['a', 'b', 'c'], ['d']]
  */
 export function chunk(iterable, size) {
-  let i = 0
-  return chunkBy(iterable, () => Math.floor(i++ / size))
+  let i = 0;
+  return chunkBy(iterable, () => Math.floor(i++ / size));
 }

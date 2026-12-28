@@ -16,6 +16,6 @@
  */
 export function* map(iterable, predicate) {
   for (const it of iterable) {
-    yield predicate(it)
+    yield predicate(it);
   }
 }

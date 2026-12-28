@@ -1,10 +1,11 @@
-import assert from 'node:assert/strict'
-import {describe, it} from 'node:test'
-import {enumerate} from '../enumerate.mjs'
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
 
-describe('enumerate', () => {
-  it('should combine elements with indices', () => {
-    const array1 = [5, 7, 9]
+import { enumerate } from "../enumerate.mjs";
+
+describe("enumerate", () => {
+  it("should combine elements with indices", () => {
+    const array1 = [5, 7, 9];
 
     assert.deepEqual(
       [...enumerate(array1)],
@@ -13,11 +14,11 @@ describe('enumerate', () => {
         [1, 7],
         [2, 9],
       ],
-    )
-  })
+    );
+  });
 
-  it('should accept a `start` parameter and index from that', () => {
-    const array1 = [5, 7, 9]
+  it("should accept a `start` parameter and index from that", () => {
+    const array1 = [5, 7, 9];
 
     assert.deepEqual(
       [...enumerate(array1, 5)],
@@ -26,6 +27,6 @@ describe('enumerate', () => {
         [6, 7],
         [7, 9],
       ],
-    )
-  })
-})
+    );
+  });
+});

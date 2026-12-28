@@ -1,4 +1,4 @@
-import {maxBy} from './max-by.mjs'
+import { maxBy } from "./max-by.mjs";
 
 /**
  * Computes the maximum value of `iterable`.
@@ -12,5 +12,5 @@ import {maxBy} from './max-by.mjs'
  * // => 8
  */
 export function max(iterable) {
-  return maxBy(iterable, (x) => x)
+  return maxBy(iterable, (x) => x);
 }

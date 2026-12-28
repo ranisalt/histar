@@ -12,11 +12,11 @@
  * @see {@link groupBy}
  */
 export function keyBy(iterable, predicate) {
-  const result = /** @type {Record<U, T>} */ ({})
+  const result = /** @type {Record<U, T>} */ ({});
 
   for (const item of iterable) {
-    result[predicate(item)] = item
+    result[predicate(item)] = item;
   }
 
-  return result
+  return result;
 }

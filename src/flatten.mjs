@@ -1,4 +1,4 @@
-import {flattenDepth} from './flatten-depth.mjs'
+import { flattenDepth } from "./flatten-depth.mjs";
 
 /**
  * Flattens `iterable` a single level deep.
@@ -13,5 +13,5 @@ import {flattenDepth} from './flatten-depth.mjs'
  * // => [1, 2, [3, [4]], 5]
  */
 export function flatten(iterable) {
-  return flattenDepth(iterable, 1)
+  return flattenDepth(iterable, 1);
 }

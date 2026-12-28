@@ -1,4 +1,4 @@
-import {dropWhile} from './drop-while.mjs'
+import { dropWhile } from "./drop-while.mjs";
 
 /**
  * Creates a slice of `iterable` with `n` elements dropped from the beginning.
@@ -22,5 +22,5 @@ import {dropWhile} from './drop-while.mjs'
  * // => [1, 2, 3]
  */
 export function drop(iterable, n) {
-  return dropWhile(iterable, () => n-- > 0)
+  return dropWhile(iterable, () => n-- > 0);
 }

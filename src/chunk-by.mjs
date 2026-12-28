@@ -1,4 +1,4 @@
-import {generate} from './generate.mjs'
+import { generate } from "./generate.mjs";
 
 /**
  * Creates an iterable of elements split into groups for which `predicate`
@@ -15,32 +15,32 @@ import {generate} from './generate.mjs'
  * // => [[1.2], [2.1, 2.3], [3.4]]
  */
 export function* chunkBy(iterable, predicate) {
-  const iterator = generate(iterable)
+  const iterator = generate(iterable);
 
-  let result = iterator.next()
+  let result = iterator.next();
   if (result.done) {
-    return
+    return;
   }
 
-  let previousKey = predicate(result.value)
-  let chunk = [result.value]
+  let previousKey = predicate(result.value);
+  let chunk = [result.value];
 
-  result = iterator.next()
+  result = iterator.next();
   while (!result.done) {
     // FIXME: yield generators instead of arrays
-    const key = predicate(result.value)
+    const key = predicate(result.value);
     if (key === previousKey) {
-      chunk.push(result.value)
+      chunk.push(result.value);
     } else {
-      yield chunk
-      previousKey = key
-      chunk = [result.value]
+      yield chunk;
+      previousKey = key;
+      chunk = [result.value];
     }
 
-    result = iterator.next()
+    result = iterator.next();
   }
 
   if (chunk.length > 0) {
-    yield chunk
+    yield chunk;
   }
 }

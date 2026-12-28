@@ -24,9 +24,9 @@
 export function* takeWhile(iterable, predicate) {
   for (const value of iterable) {
     if (!predicate(value)) {
-      break
+      break;
     }
 
-    yield value
+    yield value;
   }
 }

@@ -1,28 +1,26 @@
-import assert from 'node:assert/strict'
-import {describe, it} from 'node:test'
-import {concat} from '../concat.mjs'
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
 
-describe('concat', () => {
-  it('should shallow clone `array`', () => {
-    const array = [1, 2, 3]
+import { concat } from "../concat.mjs";
 
-    assert.deepEqual([...concat(array)], array)
-  })
+describe("concat", () => {
+  it("should shallow clone `array`", () => {
+    const array = [1, 2, 3];
 
-  it('should concat arrays', () => {
-    const array = [1]
+    assert.deepEqual([...concat(array)], array);
+  });
 
-    assert.deepEqual([...concat(array, [3], [[4]])], [1, 3, [4]])
-  })
+  it("should concat arrays", () => {
+    const array = [1];
 
-  it('should treat sparse arrays as dense', () => {
-    const expected = []
+    assert.deepEqual([...concat(array, [3], [[4]])], [1, 3, [4]]);
+  });
 
-    expected.push(undefined, undefined)
+  it("should treat sparse arrays as dense", () => {
+    const expected = [];
 
-    assert.deepEqual(
-      [...concat(Array.from({length: 1}), Array.from({length: 1}))],
-      expected,
-    )
-  })
-})
+    expected.push(undefined, undefined);
+
+    assert.deepEqual([...concat(Array.from({ length: 1 }), Array.from({ length: 1 }))], expected);
+  });
+});

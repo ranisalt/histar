@@ -5,6 +5,6 @@
  */
 export function* generate(iterable) {
   for (const value of iterable) {
-    yield value
+    yield value;
   }
 }

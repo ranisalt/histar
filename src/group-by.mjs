@@ -1,4 +1,4 @@
-import {generate} from './generate.mjs'
+import { generate } from "./generate.mjs";
 
 /**
  * Creates an iterator that groups consecutive elements of the given iterable.
@@ -17,30 +17,30 @@ import {generate} from './generate.mjs'
  * // => [[1, 7], [4, 3]]
  */
 export function groupBy(iterable, predicate) {
-  const iterator = generate(iterable)
+  const iterator = generate(iterable);
 
-  let current = iterator.next()
+  let current = iterator.next();
 
   return {
     [Symbol.iterator]() {
-      return this
+      return this;
     },
     next() {
       if (current.done) {
-        return current
+        return current;
       }
 
-      const {value} = current
-      const key = predicate(value)
-      const group = [value]
+      const { value } = current;
+      const key = predicate(value);
+      const group = [value];
 
-      current = iterator.next()
+      current = iterator.next();
       while (!current.done && predicate(current.value) === key) {
-        group.push(current.value)
-        current = iterator.next()
+        group.push(current.value);
+        current = iterator.next();
       }
 
-      return {value: [key, group], done: false}
+      return { value: [key, group], done: false };
     },
-  }
+  };
 }

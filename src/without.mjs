@@ -1,5 +1,5 @@
-import {filter} from './filter.mjs'
-import {indexOf} from './index-of.mjs'
+import { filter } from "./filter.mjs";
+import { indexOf } from "./index-of.mjs";
 
 /**
  * Creates an iterable excluding all given values using `===` for equality
@@ -15,5 +15,5 @@ import {indexOf} from './index-of.mjs'
  * // => [3]
  */
 export function without(iterable, ...values) {
-  return filter(iterable, (element) => indexOf(values, element) === -1)
+  return filter(iterable, (element) => indexOf(values, element) === -1);
 }

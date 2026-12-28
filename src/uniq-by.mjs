@@ -17,13 +17,13 @@
  * // => [{ 'x': 1 }, { 'x': 2 }]
  */
 export function* uniqBy(iterable, predicate) {
-  const seen = new Set()
+  const seen = new Set();
 
   for (const element of iterable) {
-    const key = predicate(element)
+    const key = predicate(element);
     if (!seen.has(key)) {
-      seen.add(key)
-      yield element
+      seen.add(key);
+      yield element;
     }
   }
 }

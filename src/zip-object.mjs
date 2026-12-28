@@ -1,5 +1,5 @@
-import {reduce} from './reduce.mjs'
-import {zip} from './zip.mjs'
+import { reduce } from "./reduce.mjs";
+import { zip } from "./zip.mjs";
 
 /**
  * Creates an object composed from arrays of keys and values. Provide two
@@ -18,9 +18,9 @@ export function zipObject(keys, values) {
   return reduce(
     zip(keys, values),
     (accumulator, [key, value]) => {
-      accumulator[key] = value
-      return accumulator
+      accumulator[key] = value;
+      return accumulator;
     },
     /** @type {Record<T, U>} */ ({}),
-  )
+  );
 }

@@ -1,4 +1,4 @@
-import {flattenDepth} from './flatten-depth.mjs'
+import { flattenDepth } from "./flatten-depth.mjs";
 
 /**
  * Recursively flattens `iterable`.
@@ -13,5 +13,5 @@ import {flattenDepth} from './flatten-depth.mjs'
  * // => [1, 2, 3, 4, 5]
  */
 export function flattenDeep(iterable) {
-  return flattenDepth(iterable, Number.MAX_SAFE_INTEGER)
+  return flattenDepth(iterable, Number.MAX_SAFE_INTEGER);
 }

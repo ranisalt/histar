@@ -1,4 +1,4 @@
-import {generate} from './generate.mjs'
+import { generate } from "./generate.mjs";
 
 /**
  * Creates a slice of `iterable` excluding elements dropped from the beginning.
@@ -21,22 +21,22 @@ import {generate} from './generate.mjs'
  * // => [{ 'user': 'pebbles', 'active': false }]
  */
 export function dropWhile(iterable, predicate) {
-  const iterator = generate(iterable)
+  const iterator = generate(iterable);
 
-  let result = iterator.next()
+  let result = iterator.next();
   while (!result.done && predicate(result.value)) {
-    result = iterator.next()
+    result = iterator.next();
   }
 
   return {
     [Symbol.iterator]() {
-      return this
+      return this;
     },
 
     next() {
-      const previousResult = result
-      result = iterator.next()
-      return previousResult
+      const previousResult = result;
+      result = iterator.next();
+      return previousResult;
     },
-  }
+  };
 }

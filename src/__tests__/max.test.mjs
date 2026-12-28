@@ -1,15 +1,16 @@
-import assert from 'node:assert/strict'
-import {describe, it} from 'node:test'
-import {max} from '../max.mjs'
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
 
-const array = [1, 3, -4, 2]
+import { max } from "../max.mjs";
 
-describe('max', () => {
-  it('should find the maximum value in a collection', () => {
-    assert.equal(max(array), 3)
-  })
+const array = [1, 3, -4, 2];
 
-  it('should return undefined for empty arrays', () => {
-    assert.equal(max([]), undefined)
-  })
-})
+describe("max", () => {
+  it("should find the maximum value in a collection", () => {
+    assert.equal(max(array), 3);
+  });
+
+  it("should return undefined for empty arrays", () => {
+    assert.equal(max([]), undefined);
+  });
+});

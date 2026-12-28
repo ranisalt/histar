@@ -12,14 +12,14 @@
  * // => 1
  */
 export function findIndex(iterable, predicate) {
-  let i = 0
+  let i = 0;
   for (const it of iterable) {
     if (predicate(it)) {
-      return i
+      return i;
     }
 
-    ++i
+    ++i;
   }
 
-  return -1
+  return -1;
 }
