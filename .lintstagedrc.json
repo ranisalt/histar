@@ -1,1 +1,4 @@
-{"*.mjs": ["pnpm lint --fix", "node --test"]}
+{
+  "*.mjs": ["pnpm lint --fix", "pnpm format", "node --test"],
+  "!(*.mjs)": "pnpm format --no-error-on-unmatched-pattern"
+}

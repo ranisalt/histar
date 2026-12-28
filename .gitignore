@@ -11,5 +11,4 @@ node_modules/
 .vscode/
 
 # Typescript declaration files
-*.d.mts
-*.d.mts.map
+dist/

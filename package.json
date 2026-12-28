@@ -4,34 +4,40 @@
   "description": "Histar is a lightweight JavaScript utility library for working with iterables",
   "homepage": "https://github.com/ranisalt/histar#readme",
   "bugs": "https://github.com/ranisalt/histar/issues",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/ranisalt/histar.git"
   },
-  "license": "MIT",
-  "sideEffects": false,
-  "type": "module",
-  "main": "src/index.mjs",
-  "module": "src/index.mjs",
-  "types": "src/index.d.mts",
   "files": [
     "src/*.mjs",
-    "src/*.d.mts",
-    "src/*.d.mts.map"
+    "dist/*.d.mts",
+    "dist/*.d.mts.map"
   ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "src/index.mjs",
+  "module": "src/index.mjs",
+  "types": "dist/index.d.mts",
   "scripts": {
-    "lint": "xo",
-    "prepack": "tsc --emitDeclarationOnly",
+    "format": "oxfmt",
+    "lint": "oxlint",
+    "prepack": "rm -rf dist && tsc -p tsconfig.build.json",
     "prepare": "husky",
-    "test": "node --test"
+    "test": "node --test",
+    "typecheck": "tsc"
   },
   "devDependencies": {
+    "@tsconfig/recommended": "^1.0.14",
+    "@tsconfig/strictest": "^2.0.9",
+    "@types/node": "^26.6.12",
     "husky": "9.1.7",
-    "typescript": "5.8.3",
-    "xo": "1.1.1"
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "typescript": "7.0.2"
   },
-  "packageManager": "pnpm@10.12.4+sha512.5ea8b0deed94ed68691c9bad4c955492705c5eeb8a87ef86bc62c74a26b037b08ff9570f108b2e4dbd1dd1a9186fea925e527f141c648e85af45631074680184",
   "engines": {
-    "node": ">=18.0.0"
-  }
+    "node": ">=22.0.0"
+  },
+  "packageManager": "pnpm@12.29.0"
 }
