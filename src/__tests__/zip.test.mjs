@@ -8,17 +8,22 @@ describe("zip", () => {
     const pair1 = ["barney", "fred"];
     const pair2 = [36, 40];
 
-    assert.deepEqual(
-      [...zip(pair1, pair2)],
-      [
-        ["barney", 36],
-        ["fred", 40],
-      ],
-    );
-
     const actual = [...zip(pair1, pair2)];
 
-    assert.deepEqual([...zip(actual[0], actual[1])], [pair1, pair2]);
+    assert.deepEqual(actual, [
+      ["barney", 36],
+      ["fred", 40],
+    ]);
+
+    assert.deepEqual(
+      [
+        ...zip(
+          /** @type {[string, number]} */ (actual[0]),
+          /** @type {[string, number]} */ (actual[1]),
+        ),
+      ],
+      [pair1, pair2],
+    );
   });
 
   it("should work with tuples of different lengths", () => {

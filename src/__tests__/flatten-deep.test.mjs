@@ -8,6 +8,7 @@ describe("flattenDeep", () => {
     const array = [[1, 2, 3], Array.from({ length: 3 })];
     const expected = [1, 2, 3];
 
+    // @ts-expect-error
     expected.push(undefined, undefined, undefined);
 
     assert.deepEqual([...flattenDeep(array)], expected);

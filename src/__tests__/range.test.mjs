@@ -63,7 +63,7 @@ describe("range", () => {
   });
 
   it("should support `start` of `-0`", () => {
-    const [actual] = range(-0, 1);
+    const [actual = 1] = range(-0, 1);
 
     assert.equal(1 / actual, Number.NEGATIVE_INFINITY);
   });

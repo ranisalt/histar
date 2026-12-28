@@ -11,6 +11,7 @@ describe("concat", () => {
   });
 
   it("should concat arrays", () => {
+    /** @type {(number | number[])[]} */
     const array = [1];
 
     assert.deepEqual([...concat(array, [3], [[4]])], [1, 3, [4]]);

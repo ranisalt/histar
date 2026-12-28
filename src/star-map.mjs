@@ -6,10 +6,10 @@ import { map } from "./map.mjs";
  * grouped in tuples from a single iterable (when the data has been
  * "pre-zipped").
  *
- * @template T - The type of the elements in the iterable.
+ * @template {unknown[]} T - The type of the argument tuples in the iterable.
  * @template U - The type of the elements returned by the predicate.
- * @param {Iterable<T[]>} iterable - The iterable to iterate over.
- * @param {StarMapPredicate<T, U>} predicate - The function invoked per iteration.
+ * @param {Iterable<T>} iterable - The iterable to iterate over.
+ * @param {(...args: T) => U} predicate - The function invoked per iteration.
  * @yields {U} Returns the new mapped iterable.
  * @see {@link map} {@link zip}
  * @example
@@ -17,11 +17,3 @@ import { map } from "./map.mjs";
 export function starMap(iterable, predicate) {
   return map(iterable, (args) => predicate(...args));
 }
-
-/**
- * @template T - The type of the elements in the iterable.
- * @template U - The type of the elements returned by the predicate.
- * @callback StarMapPredicate
- * @param {...T} args - The arguments to pass to the predicate.
- * @returns {U} Returns the new mapped value.
- */

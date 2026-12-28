@@ -3,6 +3,11 @@ import { describe, it } from "node:test";
 
 import { flatMapDepth } from "../flat-map-depth.mjs";
 
+/**
+ * @template T
+ * @param {T} n
+ * @returns {[T, T]}
+ */
 const duplicate = (n) => [n, n];
 
 describe("flatMapDepth", () => {
