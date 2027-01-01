@@ -13,4 +13,14 @@ describe("compact", () => {
 
     assert.deepEqual([...compact([...falsey, ...array])], array);
   });
+
+  it("should remove falsy values from the element type", () => {
+    /** @type {(string | number | boolean | null | undefined)[]} */
+    const array = ["a", null, 0, undefined, 1, false, "", true];
+
+    /** @type {(string | number | true)[]} */
+    const actual = [...compact(array)];
+
+    assert.deepEqual(actual, ["a", 1, true]);
+  });
 });
