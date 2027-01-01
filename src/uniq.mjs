@@ -10,11 +10,8 @@ import { uniqBy } from "./uniq-by.mjs";
  * @yields {T} Returns the new iterable of unique elements.
  * @example
  *
- * [...stride(['a', 'b', 'c', 'd', 'e'], 2)]
- * // => ['a', 'c', 'e']
- *
- * [...stride(['a', 'b', 'c', 'd', 'e'], 3)]
- * // => ['a', 'd']
+ * [...uniq([2, 1, 2])]
+ * // => [2, 1]
  */
 export function uniq(iterable) {
   return uniqBy(iterable, (element) => element);
