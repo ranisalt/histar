@@ -9,13 +9,13 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v2
+        uses: pnpm/action-setup@v6
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           cache: pnpm
           node-version: 24
@@ -39,16 +39,19 @@ jobs:
 
     name: Test for node-${{ matrix.node-version }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # Required for Codecov OIDC
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v2
+        uses: pnpm/action-setup@v6
 
       - name: Setup Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           cache: pnpm
           node-version: ${{ matrix.node-version }}
@@ -62,4 +65,6 @@ jobs:
           NODE_V8_COVERAGE: coverage
 
       - name: Send coverage to Codecov
-        uses: codecov/codecov-action@v3
+        uses: codecov/codecov-action@v7
+        with:
+          use_oidc: true
